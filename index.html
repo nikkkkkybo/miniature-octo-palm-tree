@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>郭宝鑫 · PORTFOLIO 2026 · 水墨风格</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ========== Reset & Base ========== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --paper: #FBFAF7;
+  --ink: #1A1A1A;
+  --cinnabar: #C0392B;
+  --gray: #5C5C5C;
+  --gray-light: #999999;
+  --border: #E5E0D6;
+  --white: #FFFFFF;
+  --serif: 'Noto Serif JP', 'Songti SC', serif;
+  --mono: 'JetBrains Mono', 'SF Mono', monospace;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --max-w: 1440px;
+  --pad: 48px;
+  --content-w: calc(var(--max-w) - var(--pad) * 2);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 宣纸纹理 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(200,190,170,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(200,190,170,0.06) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.7 0 0 0 0 0.65 0 0 0 0 0.55 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ========== Label Bar ========== */
+.label-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 49px;
+  padding: 0 var(--pad);
+  background: var(--ink);
+  transform: translateY(-100%);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.label-bar.show { transform: translateY(0); }
+.label-bar .label {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--paper);
+  letter-spacing: 0.02em;
+}
+.label-bar .label-sub {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--cinnabar);
+  letter-spacing: 0.08em;
+}
+
+/* ========== Container ========== */
+.container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* ========== Hero ========== */
+.hero {
+  padding: 100px var(--pad) 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* 印章 */
+.seal-stamp {
+  width: 56px;
+  height: 56px;
+  position: relative;
+  opacity: 0;
+  transform: scale(2) rotate(-15deg);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.seal-stamp.show {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+.seal-stamp .seal-box {
+  position: absolute;
+  inset: 3px;
+  background: var(--cinnabar);
+  border-radius: 2px;
+  box-shadow: 0 2px 8px rgba(192, 57, 43, 0.25);
+}
+.seal-stamp .seal-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Sarasa Gothic SC', 'Noto Serif JP', serif;
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--paper);
+}
+/* 印章墨迹扩散 */
+.seal-stamp::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 4px;
+  background: radial-gradient(circle, rgba(192,57,43,0.15) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.8s ease 0.3s;
+}
+.seal-stamp.show::after { opacity: 1; }
+
+.hero-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--gray);
+  letter-spacing: 0.08em;
+}
+
+.name-row {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.hero-name {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(48px, 8vw, 72px);
+  line-height: 1.05;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.hero-name-en {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--gray);
+  letter-spacing: 0.06em;
+}
+
+.tagline {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.7;
+  color: var(--ink);
+  max-width: 620px;
+}
+
+.roles {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.role-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 29px;
+  padding: 0 14px;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+.role-tag.outline {
+  border-color: var(--border);
+  color: var(--gray);
+}
+.role-tag:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.role-tag.outline:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+  background: transparent;
+}
+
+.hero-links {
+  display: flex;
+  gap: 28px;
+}
+.hero-links a {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink);
+  position: relative;
+  transition: color 0.3s;
+}
+.hero-links a:hover { color: var(--cinnabar); }
+.hero-links a.accent { color: var(--cinnabar); }
+
+/* ========== Project Section ========== */
+.project-section {
+  padding: 60px var(--pad);
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Section Title */
+.section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+.section-title .title-text {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 24px;
+  color: var(--ink);
+}
+.section-title .title-en {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--gray);
+  letter-spacing: 0.06em;
+}
+.section-title .divider {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* Chapter Mark */
+.chapter-mark {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.chapter-mark .ch-line {
+  height: 1px;
+  background: var(--border);
+}
+.chapter-mark .ch-line-short { width: 40px; }
+.chapter-mark .ch-line-long { flex: 1; }
+.chapter-mark .ch-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--gray);
+  letter-spacing: 0.06em;
+}
+
+/* Work Header */
+.work-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
+}
+.work-header-left {
+  display: flex;
+  gap: 28px;
+}
+.work-number {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 64px;
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: -0.03em;
+  transition: color 0.4s ease;
+}
+.project-section:hover .work-number { color: var(--cinnabar); }
+.work-headline {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.title-bar {
+  width: 3px;
+  height: 32px;
+  background: var(--cinnabar);
+  border-radius: 1px;
+}
+.work-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(28px, 4vw, 36px);
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.work-title-en {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--gray);
+  letter-spacing: 0.06em;
+}
+.work-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--gray);
+}
+.tags-text {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.links-row {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 33px;
+  padding: 0 16px;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.link-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+.link-btn:hover::before { transform: translateY(0); }
+.link-btn span {
+  position: relative;
+  z-index: 1;
+  transition: color 0.3s ease;
+}
+.link-btn:hover span { color: var(--paper); }
+.link-btn.disabled {
+  border-color: var(--border);
+  color: var(--gray-light);
+  cursor: not-allowed;
+}
+.link-btn.disabled::before { display: none; }
+.link-btn.disabled:hover { transform: none; }
+.link-btn.disabled span { color: var(--gray-light); }
+
+/* Positioning */
+.positioning {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(17px, 2vw, 20px);
+  line-height: 1.7;
+  color: var(--ink);
+  max-width: 820px;
+}
+
+/* Story Grid */
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+.story-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.story-col .col-header {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--gray);
+  letter-spacing: 0.04em;
+}
+.story-col .col-divider {
+  height: 1px;
+  background: var(--border);
+}
+.story-col .col-items {
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 24px;
+  color: var(--ink);
+  white-space: pre-line;
+}
+
+/* Numbers Grid */
+.numbers-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+}
+.num-cell {
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-right: 1px solid var(--border);
+  transition: background 0.3s ease;
+}
+.num-cell:last-child { border-right: none; }
+.num-cell:hover { background: rgba(192,57,43,0.03); }
+.num-val {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 36px;
+  line-height: 1;
+  color: var(--cinnabar);
+  letter-spacing: -0.02em;
+}
+.num-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--gray);
+  letter-spacing: 0.04em;
+}
+
+/* Value Bar */
+.value-bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 28px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+}
+.value-accent {
+  width: 3px;
+  height: 40px;
+  background: var(--cinnabar);
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+.value-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--gray);
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+.value-text {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+/* ========== Capabilities ========== */
+.capabilities {
+  padding: 60px var(--pad) 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.cap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.cap-card {
+  padding: 32px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+.cap-card:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+.cap-card .card-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 22px;
+  color: var(--ink);
+}
+.cap-card .card-sub {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--gray);
+  letter-spacing: 0.06em;
+}
+.cap-card .card-desc {
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 22px;
+  color: var(--ink);
+}
+
+/* ========== Scroll Reveal Animations ========== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger children */
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-stagger.visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-stagger.visible > *:nth-child(1) { transition-delay: 0.0s; }
+.reveal-stagger.visible > *:nth-child(2) { transition-delay: 0.08s; }
+.reveal-stagger.visible > *:nth-child(3) { transition-delay: 0.16s; }
+.reveal-stagger.visible > *:nth-child(4) { transition-delay: 0.24s; }
+.reveal-stagger.visible > *:nth-child(5) { transition-delay: 0.32s; }
+.reveal-stagger.visible > *:nth-child(6) { transition-delay: 0.40s; }
+
+/* Number count-up */
+.num-val {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.num-val.counted { opacity: 1; }
+
+/* Ink brush divider animation */
+.ink-line {
+  width: 0;
+  transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ink-line.visible { width: var(--target-w, 100%); }
+
+/* ========== Footer ========== */
+.footer {
+  padding: 60px var(--pad) 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.footer-ink-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border) 20%, var(--ink) 50%, var(--border) 80%, transparent);
+  opacity: 0.3;
+}
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.footer-seal {
+  width: 36px;
+  height: 36px;
+  background: var(--cinnabar);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(192, 57, 43, 0.2);
+}
+.footer-seal-text {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--paper);
+}
+.footer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.footer-name {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--ink);
+}
+.footer-meta {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--gray);
+  letter-spacing: 0.06em;
+}
+.footer-links {
+  display: flex;
+  gap: 20px;
+}
+.footer-links a {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--gray);
+  transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--cinnabar); }
+
+/* ========== Scroll to Top ========== */
+.scroll-top {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  width: 44px;
+  height: 44px;
+  background: var(--ink);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 150;
+}
+.scroll-top.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.scroll-top:hover {
+  background: var(--cinnabar);
+  transform: translateY(-2px);
+}
+.scroll-top svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--paper);
+  stroke-width: 2;
+  fill: none;
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 1024px) {
+  :root { --pad: 32px; }
+  .story-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .numbers-grid { grid-template-columns: repeat(3, 1fr); }
+  .num-cell:nth-child(3) { border-right: none; }
+  .num-cell:nth-child(4), .num-cell:nth-child(5), .num-cell:nth-child(6) {
+    border-top: 1px solid var(--border);
+  }
+  .cap-grid { grid-template-columns: 1fr; }
+  .work-header { flex-direction: column; }
+  .links-row { width: 100%; }
+}
+
+@media (max-width: 640px) {
+  :root { --pad: 20px; }
+  .hero { padding: 60px var(--pad) 40px; }
+  .hero-name { font-size: 48px; }
+  .work-number { font-size: 48px; }
+  .work-title { font-size: 24px; }
+  .story-grid { grid-template-columns: 1fr; }
+  .numbers-grid { grid-template-columns: repeat(2, 1fr); }
+  .num-cell { border-top: 1px solid var(--border); }
+  .num-cell:nth-child(odd) { border-right: 1px solid var(--border); }
+  .num-cell:nth-child(even) { border-right: none; }
+  .value-bar { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .work-header-left { flex-direction: column; gap: 16px; }
+  .positioning { font-size: 16px; }
+  .footer-content { flex-direction: column; text-align: center; }
+  .scroll-top { bottom: 20px; right: 20px; }
+}
+
+/* ========== Scroll Progress ========== */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: var(--cinnabar);
+  z-index: 200;
+  width: 0%;
+  transition: width 0.1s ease;
+}
+
+/* ========== Floating Ink Dot ========== */
+.ink-dot {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: var(--cinnabar);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  mix-blend-mode: multiply;
+}
+</style>
+</head>
+<body>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Scroll to Top -->
+<div class="scroll-top" id="scrollTop">
+  <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</div>
+
+<!-- Label Bar -->
+<div class="label-bar" id="labelBar">
+  <span class="label">郭宝鑫 · PORTFOLIO 2026</span>
+  <span class="label-sub">INK WASH STYLE</span>
+</div>
+
+<div class="container">
+
+  <!-- ========== Hero ========== -->
+  <section class="hero">
+    <div class="seal-stamp" id="sealStamp">
+      <div class="seal-box"></div>
+      <span class="seal-text">鑫</span>
+    </div>
+    <div class="hero-label reveal">PORTFOLIO · 2026</div>
+    <div class="name-row reveal">
+      <h1 class="hero-name">郭宝鑫</h1>
+      <span class="hero-name-en">GUO BAOXIN</span>
+    </div>
+    <p class="tagline reveal">AI产品设计 × 游戏系统策划 × AI协作开发。从需求分析到产品交付的全链路实践者。</p>
+    <div class="roles reveal">
+      <span class="role-tag">AI 协作开发</span>
+      <span class="role-tag">产品设计</span>
+      <span class="role-tag outline">游戏系统策划</span>
+    </div>
+    <div class="hero-links reveal">
+      <a href="https://github.com/nikkkkkybo" target="_blank">GitHub</a>
+      <span class="accent">2943457587@qq.com</span>
+    </div>
+  </section>
+
+  <!-- ========== Project 01: 器械通 GymKit ========== -->
+  <section class="project-section" data-project="01">
+    <div class="section-title reveal">
+      <span class="title-text">作品集</span>
+      <span class="title-en">SELECTED WORKS</span>
+      <span class="divider ink-line" style="--target-w: 100%"></span>
+    </div>
+    <div class="chapter-mark reveal">
+      <span class="ch-line ch-line-short ink-line" style="--target-w: 40px"></span>
+      <span class="ch-num">01 / 06</span>
+      <span class="ch-line ch-line-long ink-line" style="--target-w: 100%"></span>
+    </div>
+    <div class="work-header reveal">
+      <div class="work-header-left">
+        <span class="work-number">01</span>
+        <div class="work-headline">
+          <div class="title-row">
+            <span class="title-bar"></span>
+            <span class="work-title">器械通 GymKit</span>
+            <span class="work-title-en">GYM INTELLIGENCE KIT</span>
+          </div>
+          <div class="work-meta">个人项目 · 独立产品经理 / 全栈 · 2026.07</div>
+          <div class="tags-text">Node.js · Express · 微信小程序 · H5 Demo · 产品设计 · 全栈开发</div>
+        </div>
+      </div>
+      <div class="links-row">
+        <a href="https://nikkkkkybo.github.io/GymKit/showcase.html" target="_blank" class="link-btn"><span>详细介绍</span></a>
+        <a href="https://nikkkkkybo.github.io/GymKit/" target="_blank" class="link-btn"><span>Web Demo</span></a>
+        <a href="https://github.com/nikkkkkybo/GymKit" target="_blank" class="link-btn"><span>GitHub</span></a>
+      </div>
+    </div>
+    <p class="positioning reveal">面向健身房的器械智能教学解决方案。扫码即学，3 秒上手，把新手入门门槛降到零，同时把"被动推销私教"变成"主动求助教练"。</p>
+    <div class="story-grid reveal-stagger">
+      <div class="story-col">
+        <div class="col-header">PROBLEM · 痛点</div>
+        <div class="col-divider"></div>
+        <div class="col-items">新会员面对器械无从下手
+行业续卡率仅 20-30%
+器械闲置率超 60%
+私教硬销引反感</div>
+      </div>
+      <div class="story-col">
+        <div class="col-header">SOLUTION · 方案</div>
+        <div class="col-divider"></div>
+        <div class="col-items">扫码即出 30 秒演示
+只展示不讲解
+10 个初级器械路径
+一键找教练</div>
+      </div>
+      <div class="story-col">
+        <div class="col-header">FEATURES · 功能</div>
+        <div class="col-divider"></div>
+        <div class="col-items">扫码 / 安全要点 / 错误展示
+学习路径可视化
+教练预约分类
+管理后台 CRUD</div>
+      </div>
+      <div class="story-col">
+        <div class="col-header">DATA · 效果</div>
+        <div class="col-divider"></div>
+        <div class="col-items">新手留存 +40%
+私教转化 +25%
+学习效率 10 倍
+咨询量 -70%</div>
+      </div>
+    </div>
+    <div class="numbers-grid reveal">
+      <div class="num-cell"><span class="num-val" data-target="26">0</span><span class="num-label">API 接口</span></div>
+      <div class="num-cell"><span class="num-val" data-target="6">0</span><span class="num-label">小程序页面</span></div>
+      <div class="num-cell"><span class="num-val" data-target="6">0</span><span class="num-label">管理模块</span></div>
+      <div class="num-cell"><span class="num-val" data-target="10">0</span><span class="num-label">器械种子</span></div>
+      <div class="num-cell"><span class="num-val" data-target="18">0</span><span class="num-label">安全要点</span></div>
+      <div class="num-cell"><span class="num-val" data-target="3">0</span><span class="num-label">教练信息</span></div>
+    </div>
+    <div class="value-bar reveal">
+      <div class="value-accent"></div>
+      <span class="value-label">核心价值</span>
+      <span class="value-text">扫码即学，3 秒上手，单店物料成本不到 100 元，预计提升新手留存率 40%、私教转化率 25%。</span>
+    </div>
+  </section>
+
+  <!-- ========== Project 02: 奇门遁甲AI ========== -->
+  <section class="project-section" data-project="02">
+    <div class="chapter-mark reveal">
+      <span class="ch-line ch-line-short ink-line" style="--target-w: 40px"></span>
+      <span class="ch-num">02 / 06</span>
+      <span class="ch-line ch-line-long ink-line" style="--target-w: 100%"></span>
+    </div>
+    <div class="work-header reveal">
+      <div class="work-header-left">
+        <span class="work-number">02</span>
+        <div class="work-headline">
+          <div class="title-row">
+            <span class="title-bar"></span>
+            <span class="work-title">奇门遁甲AI行为推盘系统</span>
+            <span class="work-title-en">QI MEN · AI ENGINE</span>
+          </div>
+          <div class="work-meta">独立开发 · 产品设计 + 全栈 · 2026.07</div>
+          <div class="tags-text">Python Flask · Gunicorn · Canvas 2D · Railway · AI 决策 · 影子推演</div>
+        </div>
+      </div>
+      <div class="links-row">
+        <a href="qimen_ai_showcase.html" target="_blank" class="link-btn"><span>详细介绍</span></a>
+        <a href="https://nikkkkkybo.github.io/ai-/" target="_blank" class="link-btn"><span>在线体验</span></a>
+        <a href="https://github.com/nikkkkkybo/ai-" target="_blank" class="link-btn"><span>GitHub 源码</span></a>
+      </div>
+    </div>
+    <p class="positioning reveal">用中国传统术数的"天地人"思维框架，为开放世界游戏 NPC 打造既有内在章法、又不可预测的行为决策系统——让 AI 有命运、有牵挂、有时令、有关系。以古代城镇为载体，让 NPC 依奇门盘局自主决策，通过"影子推演"机制与行为树 AI 实时对照。</p>
+    <div class="story-grid reveal-stagger">
+      <div class="story-col">
+        <div class="col-header">CONCEPT · 核心概念</div>
+        <div class="col-divider"></div>
+        <div class="col-items">纯随机无记忆无倾向
+行为树死板可预测
+奇门推盘有章法不绝对
+随机种子+约束条件</div>
+      </div>
+      <div class="story-col">
+        <div class="col-header">SANCAI · 天地人三才</div>
+        <div class="col-divider"></div>
+        <div class="col-items">天层：时令节气决趋势
+地层：洛书九宫约束选择
+人层：命卦五行产差异
+三层共同决策</div>
+      </div>
+      <div class="story-col">
+        <div class="col-header">IRRATIONAL · 反理性维度</div>
+        <div class="col-divider"></div>
+        <div class="col-items">执念·义气·冲动
+惰性·灵感五维度
+明知不可为而为之
+高级拟人非理性选择</div>
+      </div>
+      <div class="story-col">
+        <div class="col-header">SCENARIO · 应用场景</div>
+        <div class="col-divider"></div>
+        <div class="col-items">战乱围城：生死抉择
+瘟疫恐慌：人性显现
+节庆庙会：祥和热闹
+三场景行为合理性验证</div>
+      </div>
+    </div>
+    <div class="story-grid reveal-stagger">
+      <div class="story-col">
+        <div class="col-header">ENGINE · 推盘引擎</div>
+        <div class="col-divider"></div>
+        <div class="col-items">时辰节气格局动态推演
+排四柱→定局数→布盘
+八门九星八神适配
+6 路径决策模型</div>
+      </div>
+      <div class="story-col">
+        <div class="col-header">WORLD · 开放城镇</div>
+        <div class="col-divider"></div>
+        <div class="col-items">16 地点 5 区域
+20 NPC 6 维性格
+命卦五行生命线
+关系网记忆系统</div>
+      </div>
+      <div class="story-col">
+        <div class="col-header">SHADOW · 影子推演</div>
+        <div class="col-divider"></div>
+        <div class="col-items">双 AI 并行对比
+QMDJ-Compiler 编译层
+卦象→概率决策矩阵
+三维度差异分析</div>
+      </div>
+      <div class="story-col">
+        <div class="col-header">ARCH · 六层架构</div>
+        <div class="col-divider"></div>
+        <div class="col-items">道家元规则层
+奇门推盘计算层
+AI个体状态层
+事件触发评估层
+棋盘格局反馈层</div>
+      </div>
+    </div>
+    <div class="numbers-grid reveal">
+      <div class="num-cell"><span class="num-val" data-target="20">0</span><span class="num-label">NPC 推演</span></div>
+      <div class="num-cell"><span class="num-val" data-target="6">0</span><span class="num-label">系统架构层</span></div>
+      <div class="num-cell"><span class="num-val" data-target="5">0</span><span class="num-label">反理性维度</span></div>
+      <div class="num-cell"><span class="num-val" data-target="3">0</span><span class="num-label">应用场景</span></div>
+      <div class="num-cell"><span class="num-val" data-target="60" data-suffix="%">0</span><span class="num-label">拟人性提升</span></div>
+      <div class="num-cell"><span class="num-val" data-target="50" data-suffix="ms">0</span><span class="num-label">单次推盘耗时</span></div>
+    </div>
+    <div class="value-bar reveal">
+      <div class="value-accent"></div>
+      <span class="value-label">核心价值</span>
+      <span class="value-text">真正的拟人不是模拟一个人的表面，而是模拟"人存在于天地之间"的关系结构。系统已上线运行，支持 20 NPC 实时推演、99.2% 系统稳定性、每日报告生成与差异分析导出，完整代码开源至 GitHub。</span>
+    </div>
+  </section>
+
+  <!-- ========== Project 03: 中华命理测算总坛 ========== -->
+  <section class="project-section" data-project="03">
+    <div class="chapter-mark reveal">
+      <span class="ch-line ch-line-short ink-line" style="--target-w: 40px"></span>
+      <span class="ch-num">03 / 06</span>
+      <span class="ch-line ch-line-long ink-line" style="--target-w: 100%"></span>
+    </div>
+    <div class="work-header reveal">
+      <div class="work-header-left">
+        <span class="work-number">03</span>
+        <div class="work-headline">
+          <div class="title-row">
+            <span class="title-bar"></span>
+            <span class="work-title">中华命理测算总坛</span>
+            <span class="work-title-en">DIVINATION ARCHIVE</span>
+          </div>
+          <div class="work-meta">个人项目 · 独立设计 + 开发 · 2026.07</div>
+          <div class="tags-text">HTML5 · CSS3 · JavaScript · SPA · SVG · GitHub Pages</div>
+        </div>
+      </div>
+      <div class="links-row">
+        <a href="https://nikkkkkybo.github.io/demo/" target="_blank" class="link-btn"><span>在线体验</span></a>
+        <a href="https://github.com/nikkkkkybo/demo" target="_blank" class="link-btn"><span>GitHub 源码</span></a>
+      </div>
+    </div>
+    <p class="positioning reveal">让传统文化可算、可学、可懂。系统整理阴阳五行、生辰八字、六爻预测、奇门遁甲等十余类传统命理学说，集测算、教学、原典收录于一体的纯前端单页应用。</p>
+    <div class="story-grid reveal-stagger">
+      <div class="story-col">
+        <div class="col-header">BASICS · 八大测算</div>
+        <div class="col-divider"></div>
+        <div class="col-items">生辰八字四柱命理
+六爻预测梅花易数
+奇门遁甲太乙神数</div>
+      </div>
+      <div class="story-col">
+        <div class="col-header">KNOWLEDGE · 知识库</div>
+        <div class="col-divider"></div>
+        <div class="col-items">阴阳五行天干地支
+原典收录逐字呈现
+术数体系分类导航</div>
+      </div>
+      <div class="story-col">
+        <div class="col-header">SYSTEM · 术数体系</div>
+        <div class="col-divider"></div>
+        <div class="col-items">三式：奇门太乙六壬
+四柱命理八字推演
+卜筮法门六爻梅花</div>
+      </div>
+      <div class="story-col">
+        <div class="col-header">DESIGN · 设计理念</div>
+        <div class="col-divider"></div>
+        <div class="col-items">原典完整收录
+由浅入深分层教学
+SVG 化抽象概念</div>
+      </div>
+    </div>
+    <div class="numbers-grid reveal">
+      <div class="num-cell"><span class="num-val" data-target="10" data-suffix="+">0</span><span class="num-label">命理学说</span></div>
+      <div class="num-cell"><span class="num-val" data-target="8">0</span><span class="num-label">测算系统</span></div>
+      <div class="num-cell"><span class="num-val" data-target="0">0</span><span class="num-label">后端依赖</span></div>
+      <div class="num-cell"><span class="num-val" data-target="0">0</span><span class="num-label">第三方库</span></div>
+      <div class="num-cell"><span class="num-val" data-target="1">0</span><span class="num-label">单页应用</span></div>
+      <div class="num-cell"><span class="num-val" data-target="100" data-suffix="%">0</span><span class="num-label">移动端友好</span></div>
+    </div>
+    <div class="value-bar reveal">
+      <div class="value-accent"></div>
+      <span class="value-label">成果</span>
+      <span class="value-text">完整收录十余类传统命理学说，八大测算系统可交互体验，知识库系统化整理，纯前端零依赖部署于 GitHub Pages。</span>
+    </div>
+  </section>
+
+  <!-- ========== Project 04: 虚空契约 ========== -->
+  <section class="project-section" data-project="04">
+    <div class="chapter-mark reveal">
+      <span class="ch-line ch-line-short ink-line" style="--target-w: 40px"></span>
+      <span class="ch-num">04 / 06</span>
+      <span class="ch-line ch-line-long ink-line" style="--target-w: 100%"></span>
+    </div>
+    <div class="work-header reveal">
+      <div class="work-header-left">
+        <span class="work-number">04</span>
+        <div class="work-headline">
+          <div class="title-row">
+            <span class="title-bar"></span>
+            <span class="work-title">虚空契约</span>
+            <span class="work-title-en">VOID CONTRACT · 5v5</span>
+          </div>
+          <div class="work-meta">游戏策划 & AI协作开发负责人 · 2026.04 — 2026.07</div>
+          <div class="tags-text">系统策划 · 数值策划 · 关卡设计 · AI协作开发 · HTML5 Canvas · JavaScript</div>
+        </div>
+      </div>
+      <div class="links-row">
+        <a href="void-csrev-prototype.html#void" target="_blank" class="link-btn"><span>原型展示</span></a>
+      </div>
+    </div>
+    <p class="positioning reveal">融合六元素使魔系统的 2D 俯视角战术射击游戏。支持 6 轮对局、3 职业 × 6 使魔组合、程序化地图生成，独立完成世界观/地图/战斗/经济/数值全链路设计。</p>
+    <div class="story-grid reveal-stagger">
+      <div class="story-col">
+        <div class="col-header">SYSTEM · 系统策划</div>
+        <div class="col-divider"></div>
+        <div class="col-items">3职业×6使魔组合
+6轮对局流程设计
+虚晶经济系统</div>
+      </div>
+      <div class="story-col">
+        <div class="col-header">NUMBER · 数值设计</div>
+        <div class="col-divider"></div>
+        <div class="col-items">5武器TTK曲线
+4档品质虚晶
+3职业属性平衡</div>
+      </div>
+      <div class="story-col">
+        <div class="col-header">LEVEL · 关卡设计</div>
+        <div class="col-divider"></div>
+        <div class="col-items">6张核心地图
+15张融合地图
+4阶段地图变体</div>
+      </div>
+      <div class="story-col">
+        <div class="col-header">AI DEV · 协作开发</div>
+        <div class="col-divider"></div>
+        <div class="col-items">模块化Prompt工程
+CodeBuddy驱动开发
+功能验收与迭代调优</div>
+      </div>
+    </div>
+    <div class="numbers-grid reveal">
+      <div class="num-cell"><span class="num-val" data-target="6">0</span><span class="num-label">核心地图</span></div>
+      <div class="num-cell"><span class="num-val" data-target="15">0</span><span class="num-label">融合地图</span></div>
+      <div class="num-cell"><span class="num-val" data-target="3">0</span><span class="num-label">职业体系</span></div>
+      <div class="num-cell"><span class="num-val" data-target="6">0</span><span class="num-label">使魔组合</span></div>
+      <div class="num-cell"><span class="num-val" data-target="5">0</span><span class="num-label">武器TTK</span></div>
+      <div class="num-cell"><span class="num-val" data-target="4">0</span><span class="num-label">阶段变体</span></div>
+    </div>
+    <div class="value-bar reveal">
+      <div class="value-accent"></div>
+      <span class="value-label">核心价值</span>
+      <span class="value-text">独立完成全链路游戏系统设计，借助 AI 编程助手将方案转化为可运行产品原型，对交付物进行功能验收与设计还原度检查。</span>
+    </div>
+  </section>
+
+  <!-- ========== Project 05: CS REV 战队复盘平台 ========== -->
+  <section class="project-section" data-project="05">
+    <div class="chapter-mark reveal">
+      <span class="ch-line ch-line-short ink-line" style="--target-w: 40px"></span>
+      <span class="ch-num">05 / 06</span>
+      <span class="ch-line ch-line-long ink-line" style="--target-w: 100%"></span>
+    </div>
+    <div class="work-header reveal">
+      <div class="work-header-left">
+        <span class="work-number">05</span>
+        <div class="work-headline">
+          <div class="title-row">
+            <span class="title-bar"></span>
+            <span class="work-title">CS REV 战队复盘平台</span>
+            <span class="work-title-en">CS2 · TACTICAL REVIEW</span>
+          </div>
+          <div class="work-meta">产品设计 & AI协作开发负责人 · 2026.06 — 2026.07</div>
+          <div class="tags-text">Electron · Node.js · Canvas · Protobuf · GSI · SQLite</div>
+        </div>
+      </div>
+      <div class="links-row">
+        <a href="void-csrev-prototype.html#csrev" target="_blank" class="link-btn"><span>原型展示</span></a>
+      </div>
+    </div>
+    <p class="positioning reveal">面向 CS2 战队的智能复盘工具。融合 Demo 解析、实时 GSI 数据同步、语音通讯分析与竞技数据可视化，基于 2000h+ 竞技经验设计产品流程。</p>
+    <div class="story-grid reveal-stagger">
+      <div class="story-col">
+        <div class="col-header">PRODUCT · 产品设计</div>
+        <div class="col-divider"></div>
+        <div class="col-items">Demo解析→可视化流程
+四维通讯质量评估
+多模态数据对齐</div>
+      </div>
+      <div class="story-col">
+        <div class="col-header">TECH · 技术方案</div>
+        <div class="col-divider"></div>
+        <div class="col-items">Electron桌面应用
+Protobuf Demo解析
+GSI实时状态集成</div>
+      </div>
+      <div class="story-col">
+        <div class="col-header">DATA · 数据设计</div>
+        <div class="col-divider"></div>
+        <div class="col-items">六维选手数据面板
+回合经济走势图
+通讯密度热力图</div>
+      </div>
+      <div class="story-col">
+        <div class="col-header">DOMAIN · 领域知识</div>
+        <div class="col-divider"></div>
+        <div class="col-items">HLTV Rating 2.0
+ADR KAST Impact
+CS2经济系统</div>
+      </div>
+    </div>
+    <div class="numbers-grid reveal">
+      <div class="num-cell"><span class="num-val" data-target="2000" data-suffix="h+">0</span><span class="num-label">竞技经验</span></div>
+      <div class="num-cell"><span class="num-val" data-target="6">0</span><span class="num-label">数据维度</span></div>
+      <div class="num-cell"><span class="num-val" data-target="4">0</span><span class="num-label">通讯维度</span></div>
+      <div class="num-cell"><span class="num-val" data-target="3">0</span><span class="num-label">可视化图表</span></div>
+      <div class="num-cell"><span class="num-val" data-target="1">0</span><span class="num-label">桌面应用</span></div>
+      <div class="num-cell"><span class="num-val" data-target="0">0</span><span class="num-label">服务端依赖</span></div>
+    </div>
+    <div class="value-bar reveal">
+      <div class="value-accent"></div>
+      <span class="value-label">核心价值</span>
+      <span class="value-text">基于 2000h+ CS2 竞技经验设计产品需求与功能流程，借助 AI 编程助手完成 Electron 桌面应用开发交付。</span>
+    </div>
+  </section>
+
+  <!-- ========== Project 06: CS2战术知识库 ========== -->
+  <section class="project-section" data-project="06">
+    <div class="chapter-mark reveal">
+      <span class="ch-line ch-line-short ink-line" style="--target-w: 40px"></span>
+      <span class="ch-num">06 / 06</span>
+      <span class="ch-line ch-line-long ink-line" style="--target-w: 100%"></span>
+    </div>
+    <div class="work-header reveal">
+      <div class="work-header-left">
+        <span class="work-number">06</span>
+        <div class="work-headline">
+          <div class="title-row">
+            <span class="title-bar"></span>
+            <span class="work-title">CS2战术知识库</span>
+            <span class="work-title-en">CS2 · TACTICAL ARCHIVE</span>
+          </div>
+          <div class="work-meta">个人项目 · 独立设计 + 开发 · 2026.07</div>
+          <div class="tags-text">HTML5 · CSS3 · JavaScript · GitHub Pages · CS2战术 · 知识体系</div>
+        </div>
+      </div>
+      <div class="links-row">
+        <a href="https://nikkkkkybo.github.io/cs-/" target="_blank" class="link-btn"><span>在线体验</span></a>
+      </div>
+    </div>
+    <p class="positioning reveal">覆盖战队战术分析、地图攻略、游戏理解、复盘方法论与赛前准备的全方位 Counter-Strike 2 知识储备体系。基于 2000h+ 竞技经验，将碎片化战术经验系统化、结构化、可检索化。</p>
+    <div class="story-grid reveal-stagger">
+      <div class="story-col">
+        <div class="col-header">TACTICS · 战术分析</div>
+        <div class="col-divider"></div>
+        <div class="col-items">HLTV Top战队阵容打法
+默认体系与实战站位
+反战术与转点时机
+战队风格画像</div>
+      </div>
+      <div class="story-col">
+        <div class="col-header">MAPS · 地图经济</div>
+        <div class="col-divider"></div>
+        <div class="col-items">Active Duty地图池攻略
+MR12经济系统
+武器选择决策树
+下包防守残局决策</div>
+      </div>
+      <div class="story-col">
+        <div class="col-header">UTILITY · 道具角色</div>
+        <div class="col-divider"></div>
+        <div class="col-items">道具战术配合
+角色体系定位
+选手画像分析
+CS2机制详解</div>
+      </div>
+      <div class="story-col">
+        <div class="col-header">REVIEW · 复盘方法</div>
+        <div class="col-divider"></div>
+        <div class="col-items">复盘方法论体系
+赛前准备流程
+决策框架建模
+路人局技巧</div>
+      </div>
+    </div>
+    <div class="numbers-grid reveal">
+      <div class="num-cell"><span class="num-val" data-target="21">0</span><span class="num-label">知识章节</span></div>
+      <div class="num-cell"><span class="num-val" data-target="2000" data-suffix="h+">0</span><span class="num-label">竞技经验</span></div>
+      <div class="num-cell"><span class="num-val" data-target="6">0</span><span class="num-label">核心地图</span></div>
+      <div class="num-cell"><span class="num-val" data-target="5">0</span><span class="num-label">Top战队分析</span></div>
+      <div class="num-cell"><span class="num-val" data-target="0">0</span><span class="num-label">后端依赖</span></div>
+      <div class="num-cell"><span class="num-val" data-target="100" data-suffix="%">0</span><span class="num-label">前端实现</span></div>
+    </div>
+    <div class="value-bar reveal">
+      <div class="value-accent"></div>
+      <span class="value-label">核心价值</span>
+      <span class="value-text">将 2000h+ CS2 竞技经验系统化为 21 章节知识体系，涵盖战队战术、地图攻略、经济系统、复盘方法论等全链路内容，纯前端零依赖部署于 GitHub Pages。</span>
+    </div>
+  </section>
+
+  <!-- ========== Capabilities ========== -->
+  <section class="capabilities">
+    <div class="section-title reveal">
+      <span class="title-text">核心能力</span>
+      <span class="title-en">CORE CAPABILITIES</span>
+      <span class="divider ink-line" style="--target-w: 100%"></span>
+    </div>
+    <div class="cap-grid reveal-stagger">
+      <div class="cap-card">
+        <div class="card-title">游戏设计</div>
+        <div class="card-sub">GAME DESIGN</div>
+        <div class="card-desc">系统策划、数值策划、关卡/地图设计、经济系统设计、世界观构建。</div>
+      </div>
+      <div class="cap-card">
+        <div class="card-title">AI 协作开发</div>
+        <div class="card-sub">AI · COLLABORATION</div>
+        <div class="card-desc">CodeBuddy / Cursor 精准 Prompt 工程、模块化需求拆分、AI 交付验收、迭代调优。</div>
+      </div>
+      <div class="cap-card">
+        <div class="card-title">数据分析</div>
+        <div class="card-sub">DATA · ANALYSIS</div>
+        <div class="card-desc">数据指标设计、可视化方案、数据驱动决策、Excel 数值建模。</div>
+      </div>
+      <div class="cap-card">
+        <div class="card-title">工具基础</div>
+        <div class="card-sub">TOOLS · STACK</div>
+        <div class="card-desc">Git 版本管理、npm 包管理、Electron 打包、VS Code 代码阅读。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Footer ========== -->
+  <footer class="footer reveal">
+    <div class="footer-ink-line"></div>
+    <div class="footer-content">
+      <div class="footer-seal">
+        <span class="footer-seal-text">鑫</span>
+      </div>
+      <div class="footer-info">
+        <span class="footer-name">郭宝鑫 · GUO BAOXIN</span>
+        <span class="footer-meta">PORTFOLIO 2026 · INK WASH EDITION</span>
+        <span class="footer-meta">2943457587@qq.com</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/nikkkkkybo" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  // ========== Scroll Progress Bar ==========
+  const progressBar = document.getElementById('scrollProgress');
+  function updateProgress() {
+    const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = (window.scrollY / scrollHeight) * 100;
+    progressBar.style.width = Math.min(progress, 100) + '%';
+  }
+
+  // ========== Label Bar Show/Hide ==========
+  const labelBar = document.getElementById('labelBar');
+  let lastScroll = 0;
+  function handleLabelBar() {
+    const currentScroll = window.scrollY;
+    if (currentScroll > 100) {
+      labelBar.classList.add('show');
+    } else {
+      labelBar.classList.remove('show');
+    }
+    lastScroll = currentScroll;
+  }
+
+  // ========== Seal Stamp Animation ==========
+  const sealStamp = document.getElementById('sealStamp');
+  setTimeout(function() {
+    sealStamp.classList.add('show');
+  }, 300);
+
+  // ========== Intersection Observer for Reveal ==========
+  const revealObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  });
+
+  document.querySelectorAll('.reveal, .reveal-stagger').forEach(function(el) {
+    revealObserver.observe(el);
+  });
+
+  // ========== Ink Line Animation ==========
+  const inkLineObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        inkLineObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.ink-line').forEach(function(el) {
+    inkLineObserver.observe(el);
+  });
+
+  // ========== Number Count-Up Animation ==========
+  function animateNumber(el) {
+    var target = parseInt(el.getAttribute('data-target'), 10);
+    var suffix = el.getAttribute('data-suffix') || '';
+    var duration = 1200;
+    var startTime = null;
+
+    // Special case: 0 or very large numbers
+    if (target === 0) {
+      el.textContent = '0' + suffix;
+      el.classList.add('counted');
+      return;
+    }
+
+    function step(timestamp) {
+      if (!startTime) startTime = timestamp;
+      var progress = Math.min((timestamp - startTime) / duration, 1);
+      // Ease out cubic
+      var eased = 1 - Math.pow(1 - progress, 3);
+      var current = Math.floor(eased * target);
+      
+      if (target >= 1000) {
+        el.textContent = current.toLocaleString() + suffix;
+      } else {
+        el.textContent = current + suffix;
+      }
+
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        if (target >= 1000) {
+          el.textContent = target.toLocaleString() + suffix;
+        } else {
+          el.textContent = target + suffix;
+        }
+        el.classList.add('counted');
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  var numObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        var nums = entry.target.querySelectorAll('.num-val');
+        nums.forEach(function(num, index) {
+          setTimeout(function() {
+            animateNumber(num);
+          }, index * 80);
+        });
+        numObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.numbers-grid').forEach(function(el) {
+    numObserver.observe(el);
+  });
+
+  // ========== Smooth Scroll (Lightweight Lenis alternative) ==========
+  var isScrolling = false;
+  var scrollTimeout = null;
+
+  function onScroll() {
+    if (!isScrolling) {
+      isScrolling = true;
+      requestAnimationFrame(function() {
+        updateProgress();
+        handleLabelBar();
+        handleScrollTop();
+        isScrolling = false;
+      });
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // ========== Mouse Trail Ink Dots ==========
+  var inkDots = [];
+  var maxDots = 5;
+  
+  for (var i = 0; i < maxDots; i++) {
+    var dot = document.createElement('div');
+    dot.className = 'ink-dot';
+    document.body.appendChild(dot);
+    inkDots.push({ el: dot, x: 0, y: 0, life: 0 });
+  }
+
+  var dotIndex = 0;
+  var lastMouseX = 0, lastMouseY = 0;
+  var mouseMoved = false;
+
+  document.addEventListener('mousemove', function(e) {
+    var dx = e.clientX - lastMouseX;
+    var dy = e.clientY - lastMouseY;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    
+    if (dist > 20 && mouseMoved) {
+      var dot = inkDots[dotIndex];
+      dot.el.style.left = (e.clientX - 4) + 'px';
+      dot.el.style.top = (e.clientY - 4) + 'px';
+      dot.el.style.opacity = '0.4';
+      dot.el.style.transform = 'scale(' + (0.5 + Math.random() * 0.8) + ')';
+      dot.life = 1;
+      
+      // Fade out
+      (function(d) {
+        setTimeout(function() {
+          d.style.opacity = '0';
+        }, 300);
+      })(dot.el);
+      
+      dotIndex = (dotIndex + 1) % maxDots;
+    }
+    
+    lastMouseX = e.clientX;
+    lastMouseY = e.clientY;
+    mouseMoved = true;
+  });
+
+  // ========== Parallax for Hero Elements ==========
+  var heroName = document.querySelector('.hero-name');
+  var heroSeal = document.getElementById('sealStamp');
+  var heroLabel = document.querySelector('.hero-label');
+
+  window.addEventListener('scroll', function() {
+    var scrolled = window.scrollY;
+    if (scrolled < 800) {
+      if (heroSeal) {
+        heroSeal.style.transform = 'translateY(' + scrolled * 0.15 + 'px)';
+      }
+      if (heroName) {
+        heroName.style.transform = 'translateY(' + scrolled * 0.08 + 'px)';
+      }
+      if (heroLabel) {
+        heroLabel.style.transform = 'translateY(' + scrolled * 0.12 + 'px)';
+      }
+    }
+  }, { passive: true });
+
+  // ========== Button Magnetic Effect ==========
+  document.querySelectorAll('.link-btn').forEach(function(btn) {
+    btn.addEventListener('mousemove', function(e) {
+      var rect = btn.getBoundingClientRect();
+      var x = e.clientX - rect.left - rect.width / 2;
+      var y = e.clientY - rect.top - rect.height / 2;
+      btn.style.transform = 'translate(' + x * 0.15 + 'px, ' + y * 0.15 + 'px)';
+    });
+    btn.addEventListener('mouseleave', function() {
+      btn.style.transform = 'translate(0, 0)';
+    });
+  });
+
+  // ========== Cap Card Tilt Effect ==========
+  document.querySelectorAll('.cap-card').forEach(function(card) {
+    card.addEventListener('mousemove', function(e) {
+      var rect = card.getBoundingClientRect();
+      var x = (e.clientX - rect.left) / rect.width - 0.5;
+      var y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = 'translateY(-2px) perspective(600px) rotateY(' + x * 4 + 'deg) rotateX(' + -y * 4 + 'deg)';
+    });
+    card.addEventListener('mouseleave', function() {
+      card.style.transform = '';
+    });
+  });
+
+  // ========== Number Cell Hover Ripple ==========
+  document.querySelectorAll('.num-cell').forEach(function(cell) {
+    cell.addEventListener('mouseenter', function() {
+      var val = cell.querySelector('.num-val');
+      if (val && !val.dataset.rippled) {
+        val.dataset.rippled = '1';
+        val.style.transform = 'scale(1.1)';
+        setTimeout(function() {
+          val.style.transform = 'scale(1)';
+        }, 200);
+      }
+    });
+    cell.addEventListener('mouseleave', function() {
+      var val = cell.querySelector('.num-val');
+      if (val) {
+        val.style.transform = '';
+        delete val.dataset.rippled;
+      }
+    });
+  });
+
+  // ========== Scroll to Top Button ==========
+  var scrollTopBtn = document.getElementById('scrollTop');
+  scrollTopBtn.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  function handleScrollTop() {
+    if (window.scrollY > 600) {
+      scrollTopBtn.classList.add('show');
+    } else {
+      scrollTopBtn.classList.remove('show');
+    }
+  }
+
+  // Init
+  updateProgress();
+  handleLabelBar();
+  handleScrollTop();
+
+})();
+</script>
+</body>
+</html>

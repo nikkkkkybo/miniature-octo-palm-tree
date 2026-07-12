@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>虚空契约 × CS REV · 原型整合展示</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --paper: #FBFAF7;
+  --ink: #1A1A1A;
+  --cinnabar: #C0392B;
+  --cinnabar-light: rgba(192, 57, 43, 0.08);
+  --gray: #5C5C5C;
+  --gray-light: #999999;
+  --border: #E5E0D6;
+  --white: #FFFFFF;
+  --serif: 'Noto Serif JP', 'Songti SC', serif;
+  --mono: 'JetBrains Mono', 'SF Mono', monospace;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --pad: 48px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(200,190,170,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(200,190,170,0.06) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.7 0 0 0 0 0.65 0 0 0 0 0.55 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ========== Top Nav ========== */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  padding: 0 var(--pad);
+  background: var(--ink);
+  transform: translateY(-100%);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.top-nav.show { transform: translateY(0); }
+.top-nav .nav-brand {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--paper);
+}
+.top-nav .nav-links {
+  display: flex;
+  gap: 24px;
+}
+.top-nav .nav-links a {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--gray-light);
+  letter-spacing: 0.06em;
+  transition: color 0.3s;
+}
+.top-nav .nav-links a:hover,
+.top-nav .nav-links a.active { color: var(--cinnabar); }
+
+/* ========== Container ========== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* ========== Hero ========== */
+.hero {
+  padding: 80px var(--pad) 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.hero-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--gray);
+  letter-spacing: 0.08em;
+}
+.hero-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(36px, 6vw, 56px);
+  line-height: 1.1;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.hero-title .accent { color: var(--cinnabar); }
+.hero-sub {
+  font-family: var(--serif);
+  font-size: clamp(15px, 1.8vw, 18px);
+  line-height: 1.7;
+  color: var(--gray);
+  max-width: 620px;
+}
+
+/* Project Switcher */
+.proj-switch {
+  display: flex;
+  gap: 0;
+  margin-top: 8px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+  width: fit-content;
+}
+.proj-tab {
+  padding: 12px 28px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray);
+  background: var(--white);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  border-right: 1px solid var(--border);
+  position: relative;
+}
+.proj-tab:last-child { border-right: none; }
+.proj-tab.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+.proj-tab:hover:not(.active) {
+  background: var(--cinnabar-light);
+  color: var(--ink);
+}
+.proj-tab .tab-num {
+  font-family: var(--mono);
+  font-size: 10px;
+  opacity: 0.6;
+  margin-right: 8px;
+}
+
+/* ========== Section Base ========== */
+.section {
+  padding: 48px var(--pad);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+.section-header .sh-text {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 22px;
+  color: var(--ink);
+}
+.section-header .sh-en {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--gray);
+  letter-spacing: 0.06em;
+}
+.section-header .sh-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ========== Project Panel ========== */
+.proj-panel { display: none; }
+.proj-panel.active {
+  display: flex;
+  flex-direction: column;
+  animation: fadeSlide 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========== Overview Cards ========== */
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.ov-card {
+  padding: 24px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+.ov-card:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+}
+.ov-card .ov-icon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cinnabar-light);
+  border-radius: 2px;
+  margin-bottom: 4px;
+}
+.ov-card .ov-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--cinnabar);
+  stroke-width: 1.8;
+  fill: none;
+}
+.ov-card .ov-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--ink);
+}
+.ov-card .ov-desc {
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--gray);
+}
+
+/* ========== Map Gallery (虚空契约) ========== */
+.map-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.map-card {
+  aspect-ratio: 4/3;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.map-card:hover {
+  border-color: var(--cinnabar);
+  transform: scale(1.02);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+.map-card .map-canvas {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: #1a1a1a;
+}
+.map-card .map-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px 16px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.map-card .map-name {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 14px;
+  color: #fff;
+}
+.map-card .map-tag {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--cinnabar);
+  letter-spacing: 0.06em;
+}
+.map-card .map-num {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: rgba(255,255,255,0.4);
+}
+
+/* ========== Class System (虚空契约) ========== */
+.class-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.class-card {
+  padding: 28px 24px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: all 0.3s ease;
+}
+.class-card:hover {
+  border-color: var(--ink);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+.class-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.class-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--paper);
+  flex-shrink: 0;
+}
+.class-badge.c1 { background: #2C3E50; }
+.class-badge.c2 { background: #8E44AD; }
+.class-badge.c3 { background: #C0392B; }
+.class-name {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--ink);
+}
+.class-en {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--gray);
+  letter-spacing: 0.04em;
+}
+.class-familiars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.familiar-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  font-family: var(--sans);
+  font-size: 11px;
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+.familiar-tag:hover {
+  border-color: var(--cinnabar);
+  color: var(--cinnabar);
+}
+.class-desc {
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--gray);
+}
+
+/* ========== Weapon TTK Chart (虚空契约) ========== */
+.ttk-chart {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 28px;
+}
+.ttk-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.ttk-row:last-child { border-bottom: none; }
+.ttk-name {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  width: 100px;
+  flex-shrink: 0;
+}
+.ttk-bar-wrap {
+  flex: 1;
+  height: 24px;
+  background: var(--paper);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+.ttk-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--cinnabar), #E74C3C);
+  border-radius: 2px;
+  width: 0;
+  transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8px;
+}
+.ttk-bar .ttk-val {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: #fff;
+  font-weight: 500;
+}
+.ttk-time {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--gray);
+  width: 50px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* ========== Economy System (虚空契约) ========== */
+.economy-flow {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.econ-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px;
+  min-width: 120px;
+}
+.econ-icon {
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid var(--border);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--ink);
+  background: var(--white);
+  transition: all 0.3s;
+}
+.econ-node:hover .econ-icon {
+  border-color: var(--cinnabar);
+  color: var(--cinnabar);
+  transform: scale(1.1);
+}
+.econ-label {
+  font-family: var(--sans);
+  font-size: 11px;
+  color: var(--gray);
+  text-align: center;
+}
+.econ-arrow {
+  color: var(--border);
+  font-size: 20px;
+  padding: 0 4px;
+}
+
+/* ========== Match Flow (虚空契约) ========== */
+.round-flow {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.round-card {
+  flex: 1;
+  min-width: 140px;
+  padding: 20px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  transition: all 0.3s;
+}
+.round-card:hover {
+  border-color: var(--cinnabar);
+  background: var(--cinnabar-light);
+}
+.round-num {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 28px;
+  color: var(--cinnabar);
+  line-height: 1;
+}
+.round-title {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.round-desc {
+  font-family: var(--sans);
+  font-size: 11px;
+  color: var(--gray);
+  line-height: 1.5;
+}
+
+/* ========== Data Dashboard (CS REV) ========== */
+.dash-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+.dash-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.dash-title {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dash-title .dash-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--gray);
+  font-weight: 400;
+}
+
+/* Radar Chart Mockup */
+.radar-mock {
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+/* Stat Bars */
+.stat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.stat-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stat-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.stat-name {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--ink);
+}
+.stat-val {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--cinnabar);
+}
+.stat-bar-wrap {
+  height: 6px;
+  background: var(--paper);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.stat-bar {
+  height: 100%;
+  background: var(--cinnabar);
+  border-radius: 3px;
+  width: 0;
+  transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Timeline */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.tl-item {
+  display: flex;
+  gap: 16px;
+  padding: 16px 0;
+  border-left: 2px solid var(--border);
+  padding-left: 20px;
+  margin-left: 8px;
+  position: relative;
+  transition: border-color 0.3s;
+}
+.tl-item:hover { border-left-color: var(--cinnabar); }
+.tl-item::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 22px;
+  width: 10px;
+  height: 10px;
+  background: var(--white);
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  transition: all 0.3s;
+}
+.tl-item:hover::before {
+  border-color: var(--cinnabar);
+  background: var(--cinnabar);
+}
+.tl-time {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--gray);
+  min-width: 60px;
+}
+.tl-content {
+  flex: 1;
+}
+.tl-title {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.tl-desc {
+  font-family: var(--sans);
+  font-size: 11px;
+  color: var(--gray);
+  margin-top: 2px;
+}
+
+/* Comm Analysis */
+.comm-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.comm-card {
+  padding: 20px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: all 0.3s;
+}
+.comm-card:hover {
+  border-color: var(--cinnabar);
+  transform: translateY(-2px);
+}
+.comm-val {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 32px;
+  color: var(--cinnabar);
+  line-height: 1;
+}
+.comm-unit {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--gray);
+}
+.comm-label {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--ink);
+}
+.comm-bar {
+  height: 4px;
+  background: var(--paper);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.comm-bar-fill {
+  height: 100%;
+  background: var(--cinnabar);
+  border-radius: 2px;
+  width: 0;
+  transition: width 1s ease;
+}
+
+/* ========== Footer ========== */
+.footer {
+  padding: 48px var(--pad) 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.footer-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border) 20%, var(--ink) 50%, var(--border) 80%, transparent);
+  opacity: 0.3;
+}
+.footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.footer-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.footer-back::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: translateY(100%);
+  transition: transform 0.3s;
+}
+.footer-back:hover::before { transform: translateY(0); }
+.footer-back span { position: relative; z-index: 1; transition: color 0.3s; }
+.footer-back:hover span { color: var(--paper); }
+.footer-meta {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--gray);
+  letter-spacing: 0.06em;
+}
+
+/* ========== Reveal ========== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* Scroll Progress */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: var(--cinnabar);
+  z-index: 200;
+  width: 0%;
+  transition: width 0.1s;
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 1024px) {
+  :root { --pad: 32px; }
+  .overview-grid, .map-gallery, .class-grid { grid-template-columns: repeat(2, 1fr); }
+  .dash-grid { grid-template-columns: 1fr; }
+  .comm-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  :root { --pad: 20px; }
+  .hero { padding: 48px var(--pad) 32px; }
+  .overview-grid, .map-gallery, .class-grid { grid-template-columns: 1fr; }
+  .comm-grid { grid-template-columns: 1fr; }
+  .round-flow { flex-direction: column; }
+  .ttk-name { width: 70px; }
+  .footer-row { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Top Nav -->
+<div class="top-nav" id="topNav">
+  <span class="nav-brand">虚空契约 × CS REV · 原型整合</span>
+  <div class="nav-links">
+    <a href="#void" id="navVoid" class="active">VOID CONTRACT</a>
+    <a href="#csrev" id="navCsrev">CS REV</a>
+    <a href="portfolio-ink-wash.html">← 返回作品集</a>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ========== Hero ========== -->
+  <section class="hero">
+    <div class="hero-label reveal">PROTOTYPE SHOWCASE · 2026</div>
+    <h1 class="hero-title reveal">虚空契约 <span class="accent">×</span> CS REV</h1>
+    <p class="hero-sub reveal">游戏系统设计原型与战队复盘工具原型的整合展示页。左侧为 5v5 战术射击游戏的完整设计稿，右侧为 CS2 数据分析工具的产品原型。</p>
+    <div class="proj-switch reveal">
+      <button class="proj-tab active" data-target="void"><span class="tab-num">04</span>虚空契约</button>
+      <button class="proj-tab" data-target="csrev"><span class="tab-num">05</span>CS REV 复盘平台</button>
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- ========== Project 04: 虚空契约 ========== -->
+  <!-- ========================================== -->
+  <div class="proj-panel active" id="panel-void">
+
+    <!-- Overview -->
+    <section class="section">
+      <div class="section-header reveal">
+        <span class="sh-text">项目概览</span>
+        <span class="sh-en">OVERVIEW</span>
+        <span class="sh-line"></span>
+      </div>
+      <div class="overview-grid">
+        <div class="ov-card reveal">
+          <div class="ov-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+          <div class="ov-title">5v5 战术射击</div>
+          <div class="ov-desc">俯视角 2D 战术射击，6 轮对局制，融合使魔系统的 MOBA 元素与射击玩法。</div>
+        </div>
+        <div class="ov-card reveal">
+          <div class="ov-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <div class="ov-title">6 轮赛制</div>
+          <div class="ov-desc">前 4 轮常规对抗，第 5 轮 Boss 战，第 6 轮决胜突袭，经济逐轮累积。</div>
+        </div>
+        <div class="ov-card reveal">
+          <div class="ov-icon"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M21 12c0 5-4 9-9 9s-9-4-9-9 4-9 9-9 9 4 9 9z"/></svg></div>
+          <div class="ov-title">独立全链路设计</div>
+          <div class="ov-desc">世界观 / 地图 / 战斗 / 经济 / 数值 / 关卡，一人完成系统策划到原型开发。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Map Gallery -->
+    <section class="section">
+      <div class="section-header reveal">
+        <span class="sh-text">核心地图</span>
+        <span class="sh-en">6 CORE MAPS · 15 FUSION</span>
+        <span class="sh-line"></span>
+      </div>
+      <div class="map-gallery" id="mapGallery">
+        <!-- Maps generated by JS -->
+      </div>
+    </section>
+
+    <!-- Class System -->
+    <section class="section">
+      <div class="section-header reveal">
+        <span class="sh-text">职业体系</span>
+        <span class="sh-en">3 CLASSES × 6 FAMILIARS</span>
+        <span class="sh-line"></span>
+      </div>
+      <div class="class-grid">
+        <div class="class-card reveal">
+          <div class="class-header">
+            <div class="class-badge c1">刃</div>
+            <div>
+              <div class="class-name">影刃</div>
+              <div class="class-en">SHADOW BLADE</div>
+            </div>
+          </div>
+          <div class="class-familiars">
+            <span class="familiar-tag">火使魔</span>
+            <span class="familiar-tag">风使魔</span>
+            <span class="familiar-tag">暗使魔</span>
+            <span class="familiar-tag">雷使魔</span>
+            <span class="familiar-tag">冰使魔</span>
+            <span class="familiar-tag">土使魔</span>
+          </div>
+          <div class="class-desc">近战爆发型职业，高机动性，依赖使魔提供的元素附魔进行短距离突进与秒杀。核心 TTK 0.3-0.8s。</div>
+        </div>
+        <div class="class-card reveal">
+          <div class="class-header">
+            <div class="class-badge c2">术</div>
+            <div>
+              <div class="class-name">秘术师</div>
+              <div class="class-en">ARCANE</div>
+            </div>
+          </div>
+          <div class="class-familiars">
+            <span class="familiar-tag">火使魔</span>
+            <span class="familiar-tag">风使魔</span>
+            <span class="familiar-tag">暗使魔</span>
+            <span class="familiar-tag">雷使魔</span>
+            <span class="familiar-tag">冰使魔</span>
+            <span class="familiar-tag">土使魔</span>
+          </div>
+          <div class="class-desc">中距离法系职业，AOE 控场与持续输出，使魔组合决定技能形态。核心 TTK 0.8-1.5s。</div>
+        </div>
+        <div class="class-card reveal">
+          <div class="class-header">
+            <div class="class-badge c3">狙</div>
+            <div>
+              <div class="class-name">虚空猎手</div>
+              <div class="class-en">VOID HUNTER</div>
+            </div>
+          </div>
+          <div class="class-familiars">
+            <span class="familiar-tag">火使魔</span>
+            <span class="familiar-tag">风使魔</span>
+            <span class="familiar-tag">暗使魔</span>
+            <span class="familiar-tag">雷使魔</span>
+            <span class="familiar-tag">冰使魔</span>
+            <span class="familiar-tag">土使魔</span>
+          </div>
+          <div class="class-desc">远距离精确打击职业，使魔提供侦查与陷阱支援。核心 TTK 0.5-1.2s，最远射程 800px。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weapon TTK -->
+    <section class="section">
+      <div class="section-header reveal">
+        <span class="sh-text">武器 TTK 曲线</span>
+        <span class="sh-en">5 WEAPONS · TIME TO KILL</span>
+        <span class="sh-line"></span>
+      </div>
+      <div class="ttk-chart reveal">
+        <div class="ttk-row">
+          <div class="ttk-name">影刃·短刀</div>
+          <div class="ttk-bar-wrap"><div class="ttk-bar" data-w="30"><span class="ttk-val">0.3s</span></div></div>
+          <div class="ttk-time">0.3s</div>
+        </div>
+        <div class="ttk-row">
+          <div class="ttk-name">虚空狙</div>
+          <div class="ttk-bar-wrap"><div class="ttk-bar" data-w="50"><span class="ttk-val">0.5s</span></div></div>
+          <div class="ttk-time">0.5s</div>
+        </div>
+        <div class="ttk-row">
+          <div class="ttk-name">影刃·双刀</div>
+          <div class="ttk-bar-wrap"><div class="ttk-bar" data-w="80"><span class="ttk-val">0.8s</span></div></div>
+          <div class="ttk-time">0.8s</div>
+        </div>
+        <div class="ttk-row">
+          <div class="ttk-name">秘术·法杖</div>
+          <div class="ttk-bar-wrap"><div class="ttk-bar" data-w="90"><span class="ttk-val">0.9s</span></div></div>
+          <div class="ttk-time">0.9s</div>
+        </div>
+        <div class="ttk-row">
+          <div class="ttk-name">猎手·弓弩</div>
+          <div class="ttk-bar-wrap"><div class="ttk-bar" data-w="100"><span class="ttk-val">1.2s</span></div></div>
+          <div class="ttk-time">1.2s</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Economy System -->
+    <section class="section">
+      <div class="section-header reveal">
+        <span class="sh-text">虚晶经济系统</span>
+        <span class="sh-en">VOID CRYSTAL ECONOMY</span>
+        <span class="sh-line"></span>
+      </div>
+      <div class="economy-flow reveal">
+        <div class="econ-node">
+          <div class="econ-icon">击</div>
+          <div class="econ-label">击杀奖励<br><span style="color:var(--cinnabar);font-family:var(--mono);font-size:13px;">+150</span></div>
+        </div>
+        <div class="econ-arrow">→</div>
+        <div class="econ-node">
+          <div class="econ-icon">晶</div>
+          <div class="econ-label">虚晶累积<br><span style="color:var(--cinnabar);font-family:var(--mono);font-size:13px;">4档品质</span></div>
+        </div>
+        <div class="econ-arrow">→</div>
+        <div class="econ-node">
+          <div class="econ-icon">购</div>
+          <div class="econ-label">购买装备<br><span style="color:var(--cinnabar);font-family:var(--mono);font-size:13px;">武器/防具</span></div>
+        </div>
+        <div class="econ-arrow">→</div>
+        <div class="econ-node">
+          <div class="econ-icon">升</div>
+          <div class="econ-label">使魔升级<br><span style="color:var(--cinnabar);font-family:var(--mono);font-size:13px;">融合/强化</span></div>
+        </div>
+        <div class="econ-arrow">→</div>
+        <div class="econ-node">
+          <div class="econ-icon">战</div>
+          <div class="econ-label">战力提升<br><span style="color:var(--cinnabar);font-family:var(--mono);font-size:13px;">下一轮</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Match Flow -->
+    <section class="section">
+      <div class="section-header reveal">
+        <span class="sh-text">对局流程</span>
+        <span class="sh-en">6-ROUND MATCH FLOW</span>
+        <span class="sh-line"></span>
+      </div>
+      <div class="round-flow reveal">
+        <div class="round-card">
+          <div class="round-num">R1</div>
+          <div class="round-title">初始对抗</div>
+          <div class="round-desc">双方基础装备，测试配合与地图理解。</div>
+        </div>
+        <div class="round-card">
+          <div class="round-num">R2</div>
+          <div class="round-title">经济积累</div>
+          <div class="round-desc">虚晶开始累积，首件核心装备成型。</div>
+        </div>
+        <div class="round-card">
+          <div class="round-num">R3</div>
+          <div class="round-title">使魔觉醒</div>
+          <div class="round-desc">第一只使魔激活，元素战术开始展开。</div>
+        </div>
+        <div class="round-card">
+          <div class="round-num">R4</div>
+          <div class="round-title">战术博弈</div>
+          <div class="round-desc">双使魔组合，地图控制权争夺白热化。</div>
+        </div>
+        <div class="round-card">
+          <div class="round-num">R5</div>
+          <div class="round-title">Boss 战</div>
+          <div class="round-desc">地图中心刷新 Boss，双方争夺额外虚晶。</div>
+        </div>
+        <div class="round-card">
+          <div class="round-num">R6</div>
+          <div class="round-title">决胜突袭</div>
+          <div class="round-desc">全装备+三使魔，最终决战决出胜负。</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ========================================== -->
+  <!-- ========== Project 05: CS REV ============ -->
+  <!-- ========================================== -->
+  <div class="proj-panel" id="panel-csrev">
+
+    <!-- Overview -->
+    <section class="section">
+      <div class="section-header reveal">
+        <span class="sh-text">产品概览</span>
+        <span class="sh-en">PRODUCT OVERVIEW</span>
+        <span class="sh-line"></span>
+      </div>
+      <div class="overview-grid">
+        <div class="ov-card reveal">
+          <div class="ov-icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 4 4 5-5"/></svg></div>
+          <div class="ov-title">Demo 解析</div>
+          <div class="ov-desc">自动解析 CS2 Demo 文件，提取回合数据、击杀事件、经济走势。</div>
+        </div>
+        <div class="ov-card reveal">
+          <div class="ov-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <div class="ov-title">实时 GSI</div>
+          <div class="ov-desc">集成 Game State Integration，比赛进行时实时同步选手状态与回合数据。</div>
+        </div>
+        <div class="ov-card reveal">
+          <div class="ov-icon"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/></svg></div>
+          <div class="ov-title">语音通讯分析</div>
+          <div class="ov-desc">四维度通讯质量评估：密度、清晰度、指令性、情绪波动。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data Dashboard -->
+    <section class="section">
+      <div class="section-header reveal">
+        <span class="sh-text">选手数据面板</span>
+        <span class="sh-en">PLAYER DASHBOARD · 6 DIMENSIONS</span>
+        <span class="sh-line"></span>
+      </div>
+      <div class="dash-grid">
+        <!-- Radar Chart -->
+        <div class="dash-card reveal">
+          <div class="dash-title">综合能力雷达 <span class="dash-tag">HLTV Rating 2.0</span></div>
+          <div style="display:flex;justify-content:center;">
+            <svg class="radar-mock" id="radarChart" viewBox="0 0 280 280"></svg>
+          </div>
+        </div>
+        <!-- Stat Bars -->
+        <div class="dash-card reveal">
+          <div class="dash-title">核心指标 <span class="dash-tag">PER MATCH</span></div>
+          <div class="stat-list">
+            <div class="stat-row">
+              <div class="stat-label"><span class="stat-name">Rating 2.0</span><span class="stat-val">1.34</span></div>
+              <div class="stat-bar-wrap"><div class="stat-bar" data-w="89"></div></div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label"><span class="stat-name">K/D Ratio</span><span class="stat-val">1.42</span></div>
+              <div class="stat-bar-wrap"><div class="stat-bar" data-w="94"></div></div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label"><span class="stat-name">ADR</span><span class="stat-val">87.3</span></div>
+              <div class="stat-bar-wrap"><div class="stat-bar" data-w="73"></div></div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label"><span class="stat-name">KAST</span><span class="stat-val">76%</span></div>
+              <div class="stat-bar-wrap"><div class="stat-bar" data-w="76"></div></div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label"><span class="stat-name">Headshot %</span><span class="stat-val">51%</span></div>
+              <div class="stat-bar-wrap"><div class="stat-bar" data-w="51"></div></div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label"><span class="stat-name">Impact</span><span class="stat-val">1.28</span></div>
+              <div class="stat-bar-wrap"><div class="stat-bar" data-w="85"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Round Timeline -->
+    <section class="section">
+      <div class="section-header reveal">
+        <span class="sh-text">回合时间线</span>
+        <span class="sh-en">ROUND TIMELINE · DEMO PARSED</span>
+        <span class="sh-line"></span>
+      </div>
+      <div class="dash-card reveal">
+        <div class="dash-title">Round 14 · Inferno · CT Side <span class="dash-tag">00:00 - 01:55</span></div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">00:03</div>
+            <div class="tl-content">
+              <div class="tl-title">回合开始 · 经济决策</div>
+              <div class="tl-desc">全队经济 $4200，选择全甲 AK-47 购买，无道具剩余。</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">00:22</div>
+            <div class="tl-content">
+              <div class="tl-title">Banana 控制权争夺</div>
+              <div class="tl-desc">选手 B 首杀（HE + AK），T 方丢失 Banana 控制权。</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">00:45</div>
+            <div class="tl-content">
+              <div class="tl-title">A 点假打</div>
+              <div class="tl-desc">T 方 2 人 A 点闪光弹佯攻，CT 方 1 人转点防守。</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">01:12</div>
+            <div class="tl-content">
+              <div class="tl-title">B 点 Rush</div>
+              <div class="tl-desc">T 方 3 人 B 点 Rush，选手 A 双杀守住 B 点。</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">01:38</div>
+            <div class="tl-content">
+              <div class="tl-title">Clutch · 1v2</div>
+              <div class="tl-desc">选手 C 残局 1v2，先击杀 Bomb Carrier，再回防拆包成功。</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">01:55</div>
+            <div class="tl-content">
+              <div class="tl-title">回合结束 · CT 胜</div>
+              <div class="tl-desc">14:10 经济重置，下一轮 CT 方经济 $5800，T 方 $3200。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comm Analysis -->
+    <section class="section">
+      <div class="section-header reveal">
+        <span class="sh-text">通讯质量分析</span>
+        <span class="sh-en">VOICE COMMS · 4 DIMENSIONS</span>
+        <span class="sh-line"></span>
+      </div>
+      <div class="comm-grid reveal">
+        <div class="comm-card">
+          <div class="comm-val" data-target="42">0</div>
+          <div class="comm-unit">次/回合</div>
+          <div class="comm-label">通讯密度</div>
+          <div class="comm-bar"><div class="comm-bar-fill" data-w="84"></div></div>
+        </div>
+        <div class="comm-card">
+          <div class="comm-val" data-target="91">0</div>
+          <div class="comm-unit">%</div>
+          <div class="comm-label">信息清晰度</div>
+          <div class="comm-bar"><div class="comm-bar-fill" data-w="91"></div></div>
+        </div>
+        <div class="comm-card">
+          <div class="comm-val" data-target="68">0</div>
+          <div class="comm-unit">%</div>
+          <div class="comm-label">指令执行率</div>
+          <div class="comm-bar"><div class="comm-bar-fill" data-w="68"></div></div>
+        </div>
+        <div class="comm-card">
+          <div class="comm-val" data-target="3" data-suffix="/5">0</div>
+          <div class="comm-unit">情绪评级</div>
+          <div class="comm-label">情绪稳定度</div>
+          <div class="comm-bar"><div class="comm-bar-fill" data-w="60"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data Dimensions -->
+    <section class="section">
+      <div class="section-header reveal">
+        <span class="sh-text">数据维度</span>
+        <span class="sh-en">6 DATA DIMENSIONS</span>
+        <span class="sh-line"></span>
+      </div>
+      <div class="overview-grid reveal">
+        <div class="ov-card">
+          <div class="ov-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          <div class="ov-title">选手数据</div>
+          <div class="ov-desc">Rating 2.0 / K-D / ADR / KAST / HS% / Impact 六维选手画像。</div>
+        </div>
+        <div class="ov-card">
+          <div class="ov-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <div class="ov-title">回合经济</div>
+          <div class="ov-desc">双方经济走势图、装备价值对比、Eco/Buy/Force 分类标注。</div>
+        </div>
+        <div class="ov-card">
+          <div class="ov-icon"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+          <div class="ov-title">击杀热力图</div>
+          <div class="ov-desc">地图叠加击杀位置热力图，分析攻防路线偏好与薄弱区域。</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ========== Footer ========== -->
+  <footer class="footer">
+    <div class="footer-line"></div>
+    <div class="footer-row">
+      <a href="portfolio-ink-wash.html" class="footer-back"><span>← 返回作品集</span></a>
+      <span class="footer-meta">PROTOTYPE SHOWCASE · VOID CONTRACT × CS REV · 2026</span>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  // ========== Scroll Progress ==========
+  var progressBar = document.getElementById('scrollProgress');
+  function updateProgress() {
+    var scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var progress = (window.scrollY / scrollHeight) * 100;
+    progressBar.style.width = Math.min(progress, 100) + '%';
+  }
+
+  // ========== Top Nav ==========
+  var topNav = document.getElementById('topNav');
+  function handleNav() {
+    if (window.scrollY > 80) topNav.classList.add('show');
+    else topNav.classList.remove('show');
+  }
+
+  // ========== Project Switcher ==========
+  var tabs = document.querySelectorAll('.proj-tab');
+  var panels = document.querySelectorAll('.proj-panel');
+  var navVoid = document.getElementById('navVoid');
+  var navCsrev = document.getElementById('navCsrev');
+
+  tabs.forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      var target = tab.getAttribute('data-target');
+      tabs.forEach(function(t) { t.classList.remove('active'); });
+      tab.classList.add('active');
+      panels.forEach(function(p) { p.classList.remove('active'); });
+      document.getElementById('panel-' + target).classList.add('active');
+
+      // Update nav
+      navVoid.classList.toggle('active', target === 'void');
+      navCsrev.classList.toggle('active', target === 'csrev');
+
+      // Re-trigger reveals
+      var reveals = document.querySelectorAll('#panel-' + target + ' .reveal');
+      reveals.forEach(function(el) {
+        el.classList.remove('visible');
+        revealObserver.observe(el);
+      });
+      // Re-trigger bars
+      triggerBars();
+    });
+  });
+
+  navVoid.addEventListener('click', function(e) {
+    e.preventDefault();
+    tabs[0].click();
+    document.getElementById('panel-void').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  navCsrev.addEventListener('click', function(e) {
+    e.preventDefault();
+    tabs[1].click();
+    document.getElementById('panel-csrev').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // ========== Reveal Observer ==========
+  var revealObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(function(el) {
+    revealObserver.observe(el);
+  });
+
+  // ========== Map Gallery Generator ==========
+  var mapNames = [
+    { name: '熔岩之心', tag: 'CORE · LAVA', type: 'lava' },
+    { name: '冰封要塞', tag: 'CORE · ICE', type: 'ice' },
+    { name: '幽暗密林', tag: 'CORE · FOREST', type: 'forest' },
+    { name: '虚空裂隙', tag: 'CORE · VOID', type: 'void' },
+    { name: '沙漠遗迹', tag: 'CORE · DESERT', type: 'desert' },
+    { name: '天空之城', tag: 'CORE · SKY', type: 'sky' }
+  ];
+
+  var mapColors = {
+    lava: ['#3d1a0a', '#8B3300', '#FF6B35'],
+    ice: ['#0a1a2e', '#1a4a6e', '#5BB4E5'],
+    forest: ['#0a1a0a', '#1a3d1a', '#4a8B3d'],
+    void: ['#1a0a2e', '#3d1a5c', '#9B4FE5'],
+    desert: ['#2e1a0a', '#6e4a1a', '#E5A84F'],
+    sky: ['#0a1a3d', '#1a3d6e', '#4F9BE5']
+  };
+
+  var mapGallery = document.getElementById('mapGallery');
+  mapNames.forEach(function(map, i) {
+    var colors = mapColors[map.type];
+    var card = document.createElement('div');
+    card.className = 'map-card reveal';
+    card.innerHTML =
+      '<div class="map-canvas" style="background: linear-gradient(135deg, ' + colors[0] + ', ' + colors[1] + ', ' + colors[2] + ')">' +
+        '<svg width="100%" height="100%" viewBox="0 0 200 150" style="position:absolute;inset:0;opacity:0.4;">' +
+          generateMapSVG(map.type) +
+        '</svg>' +
+        '<div class="map-num">MAP 0' + (i + 1) + '</div>' +
+        '<div class="map-overlay">' +
+          '<span class="map-name">' + map.name + '</span>' +
+          '<span class="map-tag">' + map.tag + '</span>' +
+        '</div>' +
+      '</div>';
+    mapGallery.appendChild(card);
+    revealObserver.observe(card);
+  });
+
+  function generateMapSVG(type) {
+    // Generate pseudo-random map topology
+    var paths = '';
+    var seed = type.charCodeAt(0);
+    for (var i = 0; i < 6; i++) {
+      var x1 = ((seed * (i + 1)) % 180) + 10;
+      var y1 = ((seed * (i + 3)) % 130) + 10;
+      var x2 = ((seed * (i + 5)) % 180) + 10;
+      var y2 = ((seed * (i + 7)) % 130) + 10;
+      paths += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>';
+    }
+    for (var j = 0; j < 4; j++) {
+      var cx = ((seed * (j + 2)) % 160) + 20;
+      var cy = ((seed * (j + 4)) % 110) + 20;
+      var r = ((seed * (j + 1)) % 15) + 10;
+      paths += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>';
+    }
+    // Spawn points
+    paths += '<rect x="10" y="65" width="12" height="20" fill="rgba(192,57,43,0.4)" rx="2"/>';
+    paths += '<rect x="178" y="65" width="12" height="20" fill="rgba(74,139,61,0.4)" rx="2"/>';
+    return paths;
+  }
+
+  // ========== Radar Chart ==========
+  function drawRadar() {
+    var svg = document.getElementById('radarChart');
+    if (!svg) return;
+    var cx = 140, cy = 140, maxR = 100;
+    var labels = ['Rating', 'K/D', 'ADR', 'KAST', 'HS%', 'Impact'];
+    var values = [89, 94, 73, 76, 51, 85];
+    var sides = 6;
+    var ns = 'http://www.w3.org/2000/svg';
+
+    // Grid
+    for (var ring = 1; ring <= 4; ring++) {
+      var r = (maxR / 4) * ring;
+      var pts = '';
+      for (var i = 0; i < sides; i++) {
+        var angle = (Math.PI * 2 * i / sides) - Math.PI / 2;
+        var x = cx + Math.cos(angle) * r;
+        var y = cy + Math.sin(angle) * r;
+        pts += x + ',' + y + ' ';
+      }
+      var poly = document.createElementNS(ns, 'polygon');
+      poly.setAttribute('points', pts.trim());
+      poly.setAttribute('fill', 'none');
+      poly.setAttribute('stroke', '#E5E0D6');
+      poly.setAttribute('stroke-width', '1');
+      svg.appendChild(poly);
+    }
+
+    // Axes
+    for (var a = 0; a < sides; a++) {
+      var angle = (Math.PI * 2 * a / sides) - Math.PI / 2;
+      var x = cx + Math.cos(angle) * maxR;
+      var y = cy + Math.sin(angle) * maxR;
+      var line = document.createElementNS(ns, 'line');
+      line.setAttribute('x1', cx);
+      line.setAttribute('y1', cy);
+      line.setAttribute('x2', x);
+      line.setAttribute('y2', y);
+      line.setAttribute('stroke', '#E5E0D6');
+      line.setAttribute('stroke-width', '1');
+      svg.appendChild(line);
+
+      // Labels
+      var lx = cx + Math.cos(angle) * (maxR + 18);
+      var ly = cy + Math.sin(angle) * (maxR + 18);
+      var text = document.createElementNS(ns, 'text');
+      text.setAttribute('x', lx);
+      text.setAttribute('y', ly);
+      text.setAttribute('text-anchor', 'middle');
+      text.setAttribute('dominant-baseline', 'middle');
+      text.setAttribute('font-family', 'JetBrains Mono, monospace');
+      text.setAttribute('font-size', '9');
+      text.setAttribute('fill', '#5C5C5C');
+      text.textContent = labels[a];
+      svg.appendChild(text);
+    }
+
+    // Data polygon (animated)
+    var dataPts = '';
+    for (var d = 0; d < sides; d++) {
+      var angle = (Math.PI * 2 * d / sides) - Math.PI / 2;
+      var r = (maxR * values[d]) / 100;
+      var x = cx + Math.cos(angle) * r;
+      var y = cy + Math.sin(angle) * r;
+      dataPts += x + ',' + y + ' ';
+    }
+    var dataPoly = document.createElementNS(ns, 'polygon');
+    dataPoly.setAttribute('points', dataPts.trim());
+    dataPoly.setAttribute('fill', 'rgba(192, 57, 43, 0.15)');
+    dataPoly.setAttribute('stroke', '#C0392B');
+    dataPoly.setAttribute('stroke-width', '2');
+    dataPoly.setAttribute('stroke-linejoin', 'round');
+    dataPoly.style.opacity = '0';
+    dataPoly.style.transition = 'opacity 0.8s ease';
+    svg.appendChild(dataPoly);
+
+    // Data points
+    for (var p = 0; p < sides; p++) {
+      var angle = (Math.PI * 2 * p / sides) - Math.PI / 2;
+      var r = (maxR * values[p]) / 100;
+      var x = cx + Math.cos(angle) * r;
+      var y = cy + Math.sin(angle) * r;
+      var dot = document.createElementNS(ns, 'circle');
+      dot.setAttribute('cx', x);
+      dot.setAttribute('cy', y);
+      dot.setAttribute('r', '3');
+      dot.setAttribute('fill', '#C0392B');
+      dot.style.opacity = '0';
+      dot.style.transition = 'opacity 0.4s ease ' + (p * 0.1) + 's';
+      svg.appendChild(dot);
+    }
+
+    // Animate when visible
+    var radarObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          dataPoly.style.opacity = '1';
+          var dots = svg.querySelectorAll('circle');
+          dots.forEach(function(d) { d.style.opacity = '1'; });
+          radarObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    radarObserver.observe(svg);
+  }
+  drawRadar();
+
+  // ========== Trigger Bars (TTK + Stats + Comms) ==========
+  function triggerBars() {
+    // TTK bars
+    document.querySelectorAll('.ttk-bar').forEach(function(bar) {
+      var w = bar.getAttribute('data-w');
+      if (isInViewport(bar)) {
+        bar.style.width = w + '%';
+      }
+    });
+    // Stat bars
+    document.querySelectorAll('.stat-bar').forEach(function(bar) {
+      var w = bar.getAttribute('data-w');
+      if (isInViewport(bar)) {
+        bar.style.width = w + '%';
+      }
+    });
+    // Comm bars
+    document.querySelectorAll('.comm-bar-fill').forEach(function(bar) {
+      var w = bar.getAttribute('data-w');
+      if (isInViewport(bar)) {
+        bar.style.width = w + '%';
+      }
+    });
+  }
+
+  function isInViewport(el) {
+    var rect = el.getBoundingClientRect();
+    return rect.top < window.innerHeight && rect.bottom > 0;
+  }
+
+  // Bar observer
+  var barObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        var el = entry.target;
+        var w = el.getAttribute('data-w');
+        if (w) {
+          el.style.width = w + '%';
+        }
+        barObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.ttk-bar, .stat-bar, .comm-bar-fill').forEach(function(el) {
+    barObserver.observe(el);
+  });
+
+  // ========== Number Count-Up (Comm) ==========
+  function animateNum(el) {
+    var target = parseInt(el.getAttribute('data-target'), 10);
+    var suffix = el.getAttribute('data-suffix') || '';
+    var duration = 1000;
+    var start = null;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.floor(eased * target) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = target + suffix;
+    }
+    requestAnimationFrame(step);
+  }
+
+  var numObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('[data-target]').forEach(function(el) {
+          animateNum(el);
+        });
+        numObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.comm-card').forEach(function(el) {
+    numObserver.observe(el);
+  });
+
+  // ========== Map Card Click Animation ==========
+  document.addEventListener('click', function(e) {
+    var card = e.target.closest('.map-card');
+    if (card) {
+      var canvas = card.querySelector('.map-canvas');
+      canvas.style.transition = 'transform 0.4s';
+      canvas.style.transform = 'scale(1.1)';
+      setTimeout(function() {
+        canvas.style.transform = 'scale(1)';
+      }, 400);
+    }
+  });
+
+  // ========== Scroll Handler ==========
+  var isScrolling = false;
+  window.addEventListener('scroll', function() {
+    if (!isScrolling) {
+      isScrolling = true;
+      requestAnimationFrame(function() {
+        updateProgress();
+        handleNav();
+        isScrolling = false;
+      });
+    }
+  }, { passive: true });
+
+  // Init
+  updateProgress();
+  handleNav();
+
+})();
+</script>
+</body>
+</html>
